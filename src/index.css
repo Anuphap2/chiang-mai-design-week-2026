@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --gallery-white: #FAFBF9;
+  --gallery-limestone: #F3F2EE;
+  --gallery-dark: #0D0F0E;
+  --ink-dark: #161817;
+  --ink-muted: #5B615E;
+  --ink-light: #F2F0EC;
+  --ink-light-muted: #A3A09A;
+  --crimson-thread: #B83B32;
+  --hairline-light: rgba(22, 24, 23, 0.1);
+  --hairline-dark: rgba(242, 240, 236, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--gallery-white);
+    color: var(--ink-dark);
+    font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--gallery-white);
+    color: var(--ink-dark);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(22, 24, 23, 0.14);
+    color: var(--ink-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
+}
+
+.font-thai {
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-thai {
+  line-height: 1.9;
+  letter-spacing: 0.004em;
+}
+
+/* Editorial museum frame shadows */
+.museum-frame {
+  box-shadow:
+    0 1px 2px rgba(22, 24, 23, 0.05),
+    0 22px 48px -24px rgba(22, 24, 23, 0.18);
+}
+
+.museum-frame-dark {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 28px 64px -22px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(242, 240, 236, 0.09);
+}
+
+/* Line mask wrapper for GSAP yPercent typographic reveals */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Subtle paper grain overlay for dark chamber and cinema surfaces */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars cleanly on touch gallery tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ensure Lenis works cleanly without CSS scroll-behavior interference */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
