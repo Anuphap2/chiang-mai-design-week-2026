@@ -25,6 +25,7 @@ dist-ssr
 
 # Vercel & local reference / non-web assets
 .vercel
+.env*
 _reference/
 CMDW2026_Field_Journal.docx
 CMDW2026_Field_Journal.pdf
